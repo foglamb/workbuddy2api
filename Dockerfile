@@ -16,8 +16,7 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --gid 10001 proxy \
-    && useradd --uid 10001 --gid proxy --create-home --home-dir /data --shell /usr/sbin/nologin proxy \
+    && useradd --uid 10001 --user-group --create-home --home-dir /data --shell /usr/sbin/nologin appuser \
     && mkdir -p /app/server /app/docker /data/logs \
     && chown -R 10001:10001 /data
 
